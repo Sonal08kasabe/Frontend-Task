@@ -58,19 +58,20 @@ const HeroSection = () => {
                     </div>
 
                     {/* Product grid */}
+                    {/* Product grid */}
                     <div className={styles.products}>
                         {[
-                            "/images/Home & ferniture.webp",
-                            "/images/Beuty,toy & more.webp",
-                            "/images/electronics.webp",
-                            "/images/fashion.webp",
-                            "/images/Appliances.webp",
-                            "/images/Home & ferniture.webp",
-                        ].map((imgSrc, i) => (
+                            { img: "/images/Home & ferniture.webp", rating: 4.5 },
+                            { img: "/images/Beuty,toy & more.webp", rating: 4.0 },
+                            { img: "/images/electronics.webp", rating: 4.2 },
+                            { img: "/images/fashion.webp", rating: 3.8 },
+                            { img: "/images/Appliances.webp", rating: 4.7 },
+                            { img: "/images/Home & ferniture.webp", rating: 4.1 },
+                        ].map((product, i) => (
                             <div key={i} className={styles.card}>
                                 <span className={styles.hot}>HOT</span>
                                 <img
-                                    src={imgSrc}
+                                    src={product.img}
                                     alt={`Product ${i + 1}`}
                                     className={styles.productImg}
                                 />
@@ -78,9 +79,13 @@ const HeroSection = () => {
                                 <p className={styles.price}>
                                     $299.43 <span>$534.33</span> <span className={styles.off}>24% Off</span>
                                 </p>
+                                <p className={styles.rating}>
+                                    {"⭐".repeat(Math.floor(product.rating))} {product.rating.toFixed(1)}
+                                </p>
                             </div>
                         ))}
                     </div>
+
                 </main>
             </div>
         </section>
